@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Miracles – Handmade Soaps & Ayurveda</title>
+<meta name="description" content="Handmade soaps and ayurvedic products. Earn 10% cashback on every order.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf7f0;--cd:#fff;--tx:#23261f;--mu:#716d5e;--ac:#2f5d3a;--gd:#b98a2e;--sf:#eef2e4;--bd:#e7e0cc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:'Cormorant Garamond',Georgia,serif;margin:0}
+header{position:sticky;top:0;z-index:20;background:rgba(250,247,240,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;padding:12px 5vw}
+.logo{font-size:30px;color:var(--ac);font-weight:700;letter-spacing:1px}
+nav{display:flex;gap:8px}
+button{font:inherit;cursor:pointer;border-radius:30px;padding:9px 18px;border:1px solid var(--ac);background:transparent;color:var(--ac);transition:.25s}
+button:hover{transform:translateY(-1px)}button.p{background:var(--ac);color:#fff}button.p:hover{background:#244a2d}
+button:disabled{opacity:.5}
+.hero{padding:70px 5vw 60px;text-align:center;background:radial-gradient(circle at 50% 0,#e5edd3,var(--bg) 70%)}
+.hero h1{font-size:clamp(38px,8vw,68px);line-height:1.05;animation:up .9s both}
+.hero p{max-width:520px;margin:16px auto 24px;color:var(--mu);animation:up .9s .15s both}
+.hero button{animation:up .9s .3s both}
+.badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+.badges span{background:var(--cd);border:1px solid var(--bd);border-radius:20px;padding:5px 14px;font-size:13px;color:var(--mu)}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+section{padding:40px 5vw;max-width:1100px;margin:auto}
+h2{font-size:34px;margin-bottom:18px}
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}.tabs button.on{background:var(--ac);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:18px;overflow:hidden;transition:.3s;animation:up .6s both;cursor:pointer}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(47,93,58,.12)}
+.img{aspect-ratio:1;background:linear-gradient(135deg,var(--sf),#f6ecd2);display:flex;align-items:center;justify-content:center;font-size:64px}
+.img img{width:100%;height:100%;object-fit:cover}
+.card .b{padding:14px}.card h3{font-size:21px}.mu{color:var(--mu)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}
+.tag{background:var(--gd);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px}
+.ov{position:fixed;inset:0;background:rgba(20,25,15,.5);z-index:40;display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:22px;animation:up .3s}
+@media(min-width:700px){.ov{align-items:center}.sheet{border-radius:22px}}
+input,textarea{font:inherit;width:100%;padding:10px 12px;margin:5px 0;border:1px solid var(--bd);border-radius:10px;background:var(--cd);color:var(--tx)}
+.box{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:10px 0}
+.big{font:700 28px 'Cormorant Garamond',serif;color:var(--ac)}
+.code{background:var(--sf);color:var(--ac);padding:3px 10px;border-radius:8px;font-weight:600;letter-spacing:1px}
+.wa{position:fixed;right:16px;bottom:16px;z-index:30;background:#25d366;color:#fff;border:0;border-radius:50%;width:54px;height:54px;font-size:26px;padding:0;box-shadow:0 6px 18px rgba(0,0,0,.25);text-decoration:none;display:flex;align-items:center;justify-content:center}
+#t{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:var(--ac);color:#fff;padding:10px 18px;border-radius:12px;z-index:99;display:none;max-width:90%}
+footer{text-align:center;padding:30px;color:var(--mu);border-top:1px solid var(--bd);margin-top:30px}
+.x{float:right;border:0;font-size:22px;padding:0 6px}
+</style></head><body>
+<header><div class="logo">Miracles</div><nav><button onclick="openCart()" id="cb">Cart</button><button class="p" onclick="openAcct()" id="ab">Login</button></nav></header>
+<div class="hero"><h1>Pure care,<br>handmade for you</h1><p>Natural soaps and ayurvedic wellness products, made in small batches with traditional ingredients.</p><button class="p" onclick="document.getElementById('shop').scrollIntoView()">Shop now</button>
+<div class="badges"><span>🌿 10% cashback on every order</span><span>🚚 Free shipping above ₹499</span><span>🎁 Refer a friend, earn ₹200</span></div></div>
+<section id="shop"><h2>Our Products</h2><div class="tabs" id="tabs"></div><div class="grid" id="grid"><p class="mu">Loading…</p></div></section>
+<footer>© Miracles · Handmade with care</footer>
+<a class="wa" id="wa" target="_blank" rel="noopener" title="Chat on WhatsApp">💬</a>
+<div class="ov" id="ov"><div class="sheet" id="sh"></div></div><div id="t"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const WHATSAPP="910000000000"; // TODO: replace with your WhatsApp number (91 + 10 digits)
+const sb=supabase.createClient("https://uxxhgdjlbehtmkdvjprf.supabase.co","sb_publishable_eK0S4VGi-TJYvkYRLC6AVg_yhrQOZ19");
+let prods=[],cart={},user=null,prof=null,bal={points:0,referral:0},cat="All",orders=[],tm;
+try{cart=JSON.parse(localStorage.getItem('mc'))||{}}catch(e){}
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const saveCart=()=>{try{localStorage.setItem('mc',JSON.stringify(cart))}catch(e){}};
+function toast(x){const t=$('t');t.textContent=x;t.style.display='block';clearTimeout(tm);tm=setTimeout(()=>t.style.display='none',3500)}
+function sheet(h){$('sh').innerHTML='<button class="x" onclick="closeS()">×</button>'+h;$('ov').classList.add('on')}
+function closeS(){$('ov').classList.remove('on')}
+$('ov').onclick=e=>{if(e.target.id=='ov')closeS()};
+$('wa').href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent("Hi Miracles, I have a question");
+const sub=()=>Object.keys(cart).reduce((s,i)=>{const p=prods.find(x=>x.id==i);return s+(p?p.price*cart[i]:0)},0);
+const cnt=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+function head(){$('cb').textContent='Cart'+(cnt()?' ('+cnt()+')':'');$('ab').textContent=user?'My Account':'Login'}
+async function load(){
+ const {data}=await sb.from('products').select('*').eq('active',true).order('id');prods=data||[];drawShop();
+ const {data:{session}}=await sb.auth.getSession();user=session?.user||null;head();if(user)await loadMe();
+ sb.auth.onAuthStateChange(async(_e,s)=>{user=s?.session?.user||s?.user||null;if(!user){prof=null;bal={points:0,referral:0}}head()})}
+async function loadMe(){
+ const a=await sb.from('profiles').select('*').single();prof=a.data;
+ const b=await sb.rpc('my_balances');if(b.data&&b.data[0])bal=b.data[0];
+ const o=await sb.from('orders').select('*').order('created_at',{ascending:false});orders=o.data||[]}
+function drawShop(){
+ const cats=['All',...new Set(prods.map(p=>p.category).filter(Boolean))];
+ $('tabs').innerHTML=cats.map(c=>`<button class="${c==cat?'on':''}" onclick="cat='${esc(c)}';drawShop()">${esc(c)}</button>`).join('');
+ const l=prods.filter(p=>cat=='All'||p.category==cat);
+ $('grid').innerHTML=l.length?l.map((p,i)=>`<div class="card" style="animation-delay:${i*.05}s" onclick="openP(${p.id})"><div class="img">${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">`:(p.is_combo?'🎁':'🧼')}</div><div class="b"><h3>${esc(p.name)}</h3><div class="mu">${esc(p.description)}</div><div class="row"><b>₹${p.price}</b>${p.is_combo?'<span class="tag">Combo</span>':''}<button class="p" onclick="event.stopPropagation();add(${p.id})">Add</button></div></div></div>`).join(''):'<p class="mu">Products coming soon.</p>'}
+function openP(id){const p=prods.find(x=>x.id==id);sheet(`<div class="img" style="border-radius:14px">${p.image_url?`<img src="${esc(p.image_url)}" alt="">`:'🧼'}</div><h2 style="margin-top:12px">${esc(p.name)}</h2><p class="mu">${esc(p.description)}</p>${p.benefits?`<div class="box"><b>Benefits</b><br>${esc(p.benefits)}</div>`:''}${p.ingredients?`<div class="box"><b>Ingredients</b><br>${esc(p.ingredients)}</div>`:''}<div class="row"><span class="big">₹${p.price}</span><button class="p" onclick="add(${p.id});closeS()">Add to cart</button></div><p class="mu">Earn ₹${Math.floor(p.price/10)} cashback points after delivery.</p>`)}
+function add(id){cart[id]=(cart[id]||0)+1;saveCart();head();toast('Added to cart')}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];saveCart();head();openCart()}
+function openCart(){
+ const k=Object.keys(cart).filter(i=>prods.find(p=>p.id==i));
+ if(!k.length)return sheet('<h2>Your cart</h2><p class="mu">Your cart is empty.</p>');
+ const s=sub(),left=Math.max(0,499-s);
+ sheet('<h2>Your cart</h2>'+k.map(i=>{const p=prods.find(x=>x.id==i);return`<div class="row"><span>${esc(p.name)}<br><span class="mu">₹${p.price}</span></span><span><button onclick="chg(${i},-1)">−</button> ${cart[i]} <button onclick="chg(${i},1)">+</button></span></div>`}).join('')+`<div class="box"><div class="row"><span>Subtotal</span><b>₹${s}</b></div>${left?`<span class="mu">Add ₹${left} more for free shipping</span>`:'<span class="mu">🚚 Free shipping unlocked</span>'}</div><button class="p" style="width:100%" onclick="checkout()">Checkout</button>`)}
+function checkout(){if(!user)return openAcct('Please log in to place your order');
+ const s=sub(),w=(prof&&prof.referred_by&&!orders.some(o=>o.status!='cancelled'))?Math.min(100,s):0,mp=Math.max(0,Math.min(bal.points,Math.floor((s-w)*.2)));
+ sheet(`<h2>Checkout</h2><input id="an" placeholder="Full name" value="${esc(prof?.name)}"><input id="ap" type="tel" placeholder="Phone number" value="${esc(prof?.phone)}"><textarea id="al" rows="2" placeholder="Full address"></textarea><input id="ac" placeholder="City"><input id="az" placeholder="Pincode">
+ <div class="box">${w?`<div class="row"><span>🎁 Welcome offer</span><b>−₹${w}</b></div>`:''}${mp?`<label><input type="checkbox" id="up" style="width:auto"> Use cashback points (up to ₹${mp}, you have ₹${bal.points})</label>`:`<span class="mu">Cashback points: ₹${bal.points}</span>`}${bal.referral?`<br><label><input type="checkbox" id="ur" style="width:auto"> Use referral wallet (₹${bal.referral})</label>`:''}</div>
+ <p class="mu">Payment: Cash on delivery for now. Online payments (UPI/cards) coming soon. Final amount is confirmed when you place the order.</p><button class="p" style="width:100%" id="po" onclick="placeOrder(${mp})">Place order</button>`)}
+async function placeOrder(mp){
+ const a={name:$('an').value.trim(),phone:$('ap').value.trim(),line:$('al').value.trim(),city:$('ac').value.trim(),pin:$('az').value.trim()};
+ if(!a.name||a.phone.length<10||!a.line||!a.city||a.pin.length<6)return toast('Please fill all address fields');
+ $('po').disabled=true;
+ const {data,error}=await sb.rpc('place_order',{p_items:Object.keys(cart).map(i=>({id:+i,qty:cart[i]})),p_points:$('up')&&$('up').checked?mp:0,p_referral:$('ur')&&$('ur').checked?bal.referral:0,p_address:a});
+ if(error){$('po').disabled=false;return toast(error.message)}
+ cart={};saveCart();head();await loadMe();sheet(`<h2>Thank you! 🌿</h2><p>Your order #${data} is placed. We'll contact you on WhatsApp to confirm delivery.</p><p class="mu">You'll earn 10% cashback points once it's delivered.</p><button class="p" onclick="openAcct()">View my orders</button>`)}
+let mode='login';
+function openAcct(msg){if(!user)return authUI(msg);
+ const st={placed:'Placed',delivered:'Delivered',cancelled:'Cancelled'};
+ sheet(`<h2>Hello, ${esc(prof?.name||'friend')}</h2>
+ <div class="box"><div class="row"><span>Cashback points</span><span class="big">₹${bal.points}</span></div><span class="mu">Active after delivery · valid 6 months · use up to 20% per order</span></div>
+ <div class="box"><div class="row"><span>Referral wallet</span><span class="big">₹${bal.referral}</span></div><span class="mu">Use as store credit, or request a payout (min ₹200)</span>${bal.referral>=200?'<br><button class="p" style="margin-top:8px" onclick="payoutUI()">Request payout</button>':''}</div>
+ <div class="box"><b>Refer & earn ₹200</b><br>Your code: <span class="code">${esc(prof?.referral_code||'…')}</span><br><span class="mu">Your friend gets ₹100 off their first order. You get ₹200 for every ₹2000 they spend.</span><br><button style="margin-top:8px" onclick="share()">Share on WhatsApp</button></div>
+ <h3 style="font-size:24px">Order history</h3>${orders.length?orders.map(o=>`<div class="box"><div class="row"><b>#${o.id} · ${new Date(o.created_at).toLocaleDateString('en-IN')}</b><span class="tag">${st[o.status]||o.status}</span></div><span class="mu">${(o.items||[]).map(i=>esc(i.name)+' × '+i.qty).join(', ')}</span><div class="row"><span>Paid</span><b>₹${o.total_paid}</b></div></div>`).join(''):'<p class="mu">No orders yet.</p>'}
+ <button onclick="logout()">Logout</button>`)}
+function share(){const m=`Try Miracles handmade soaps & ayurvedic products! Sign up with my code ${prof.referral_code} and get ₹100 off your first order: ${location.origin}`;open('https://wa.me/?text='+encodeURIComponent(m))}
+function payoutUI(){sheet(`<h2>Request payout</h2><p class="mu">Available: ₹${bal.referral}. We'll send it manually to your UPI/bank.</p><input id="pa" type="number" min="200" max="${bal.referral}" placeholder="Amount (min 200)"><input id="pu" placeholder="UPI ID (or bank account + IFSC)"><button class="p" style="width:100%" onclick="payout()">Submit request</button>`)}
+async function payout(){const {error}=await sb.rpc('request_payout',{p_amount:+$('pa').value,p_upi:$('pu').value.trim()});if(error)return toast(error.message);await loadMe();toast('Payout requested!');openAcct()}
+function authUI(msg){sheet(`<h2>${mode=='login'?'Welcome back':'Create account'}</h2>${msg?`<p class="mu">${esc(msg)}</p>`:''}${mode=='login'?'':'<input id="sn" placeholder="Full name">'}<input id="se" type="email" placeholder="Email"><input id="spw" type="password" placeholder="Password (6+ characters)">${mode=='login'?'':'<input id="sr" placeholder="Referral code (optional)">'}<button class="p" style="width:100%" onclick="${mode=='login'?'doLogin':'doSignup'}()">${mode=='login'?'Login':'Sign up'}</button><p class="mu" style="text-align:center"><a href="#" onclick="mode='${mode=='login'?'signup':'login'}';authUI();return false">${mode=='login'?'New here? Create account':'Already have an account? Login'}</a></p>`)}
+async function doSignup(){const n=$('sn').value.trim(),e=$('se').value.trim(),p=$('spw').value,r=$('sr').value.trim();
+ if(!n||!e||p.length<6)return toast('Enter name, email and a 6+ character password');
+ const {data,error}=await sb.auth.signUp({email:e,password:p,options:{data:{name:n,referral_code:r}}});
+ if(error)return toast(error.message);
+ if(!data.session)return sheet('<h2>Check your email ✉️</h2><p>We sent a confirmation link. Click it, then come back and log in.</p>');
+ user=data.user;await loadMe();head();toast('Welcome to Miracles!');closeS()}
+async function doLogin(){const {data,error}=await sb.auth.signInWithPassword({email:$('se').value.trim(),password:$('spw').value});if(error)return toast(error.message);user=data.user;await loadMe();head();closeS();toast('Logged in')}
+async function logout(){await sb.auth.signOut();user=null;prof=null;orders=[];head();closeS()}
+load();
+</script></body></html>
