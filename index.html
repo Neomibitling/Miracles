@@ -71,9 +71,9 @@ async function load(){
  const {data:{session}}=await sb.auth.getSession();user=session?.user||null;head();if(user)await loadMe();
  sb.auth.onAuthStateChange(async(_e,s)=>{user=s?.session?.user||s?.user||null;if(!user){prof=null;bal={points:0,referral:0}}head()})}
 async function loadMe(){
- const a=await sb.from('profiles').select('*').single();prof=a.data;
+ const a=await sb.from('profiles').select('*').eq('id',user.id).single();prof=a.data;
  const b=await sb.rpc('my_balances');if(b.data&&b.data[0])bal=b.data[0];
- const o=await sb.from('orders').select('*').order('created_at',{ascending:false});orders=o.data||[]}
+ const o=await sb.from('orders').select('*').eq('user_id',user.id).order('created_at',{ascending:false});orders=o.data||[]}
 function drawShop(){
  const cats=['All',...new Set(prods.map(p=>p.category).filter(Boolean))];
  $('tabs').innerHTML=cats.map(c=>`<button class="${c==cat?'on':''}" onclick="cat='${esc(c)}';drawShop()">${esc(c)}</button>`).join('');
